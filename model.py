@@ -6,27 +6,27 @@ from torch.utils.data import DataLoader
 from sklearn.metrics import confusion_matrix
 import copy
 
-
-class CNN(nn.Module):
-    def __init__(self, num_classes=10):
+class LeNet5(nn.Module):
+    def __init__(self):
         super().__init__()
 
-        self.conv = nn.Sequential(
-                nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),
-                nn.ReLU(),
-                nn.MaxPool2d(kernel_size=2),
-                nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3, padding=1),
-                nn.ReLU(),
-                nn.MaxPool2d(kernel_size=2),
+        self.model = nn.Sequential(
+                nn.Conv2d(in_channels=1, out_channels=6, kernel_size=5, padding=2),
+                nn.Tanh(),
+                nn.AvgPool2d(kernel_size=2, stride=2),
+                nn.Conv2d(in_channels=6, out_channels=16, kernel_size=5),
+                nn.Tanh(),
+                nn.AvgPool2d(kernel_size=2, stride=2),
+                nn.Flatten(),
+                nn.Linear(16 * 25, 120),
+                nn.Linear(120, 84),
+                nn.Tanh(),
+                nn.Linear(84, 10)
                 )
-        self.feed_forward = nn.Linear(32 * 7 * 7, 10)
-        self.num_classes = num_classes
     
     def forward(self, x):
-        x = self.conv(x)
-        x = torch.flatten(x, start_dim=1)
-        return self.feed_forward(x)
-
+        return self.model(x)
+    
 
     def fit(self, train_ds, X_val=None, y_val=None, batch_size=32, num_epochs=100, lr=1e-3, log_interval=10, loss_threshold=1e-4, optimizer=None, device="cpu"):
         self.to(device)
@@ -114,7 +114,7 @@ class CNN(nn.Module):
 
     
     def evaluate(self, X, y):
-        cm = confusion_matrix(y.cpu(), self.predict(X), labels=list(range(self.num_classes)))
+        cm = confusion_matrix(y.cpu(), self.predict(X), labels=list(range(10)))
         print(f"test_accuracy: {cm.trace() / cm.sum():.4f}")
         return cm
 

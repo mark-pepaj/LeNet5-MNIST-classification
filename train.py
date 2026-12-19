@@ -7,7 +7,8 @@ from torch.utils.data import TensorDataset, DataLoader
 from PIL import Image
 
 from sklearn.datasets import fetch_openml
-from model import CNN
+from model import LeNet5
+from plot import plot_history, plot_confusion_matrix
 
 def main():
     # fetch the MNIST dataset
@@ -21,7 +22,7 @@ def main():
     
     #print(X_train.shape)
 
-    num_epochs = 100
+    num_epochs = 1000
     lr = 1e-3
     batch_size = 32
     log_interval = 10
@@ -31,7 +32,7 @@ def main():
     train_ds     = TensorDataset(X_train, y_train)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
 
-    model = CNN()
+    model = LeNet5()
     history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device)
 
     cm = model.evaluate(X_test, y_test)
