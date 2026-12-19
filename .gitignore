@@ -1,2 +1,2 @@
-data
-trained_weight.pth
+.venv
+__pycache__
