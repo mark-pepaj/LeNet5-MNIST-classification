@@ -41,6 +41,7 @@ class LeNet5(nn.Module):
 
         if optimizer is None:
             optimizer = optim.AdamW(self.parameters(), lr=lr)
+        scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs)
 
         if X_val is not None and y_val is not None:
             X_val, y_val = X_val.to(device), y_val.to(device)
@@ -65,6 +66,8 @@ class LeNet5(nn.Module):
         
                 total_loss += loss.detach() * len(xb)
                 correct    += (out.argmax(dim=1) == yb).sum()
+
+            scheduler.step()
 
             train_acc = (correct / len(train_ds)).item()
             avg_loss  = (total_loss / len(train_ds)).item()
@@ -102,6 +105,7 @@ class LeNet5(nn.Module):
             self.load_state_dict(best_state)
             print(f"Restored best weights: epoch {best_epoch}, val_accuracy = {best_val_acc:.4f}")
 
+        torch.save(self.state_dict(), "trained_weights.pt")
         return history
 
 
