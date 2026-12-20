@@ -19,18 +19,14 @@ def main():
 
     X_train, X_val, X_test = X[:20000], X[20000:45000], X[45000:]
     y_train, y_val, y_test = y[:20000], y[20000:45000], y[45000:]
+    train_ds     = TensorDataset(X_train, y_train)
     
-    #print(X_train.shape)
-
-    num_epochs = 1000
+    num_epochs = 50
     lr = 1e-3
     batch_size = 32
-    log_interval = 10
+    log_interval = 1
     loss_threshold = 1e-4
     device = "cuda" if torch.cuda.is_available() else "cpu"
-
-    train_ds     = TensorDataset(X_train, y_train)
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
 
     model = LeNet5()
     history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device)
@@ -39,7 +35,6 @@ def main():
     plot_history(history    , save_path="assets/training_graph.png")
     plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
 
-     
 
 if __name__ == "__main__":
     main()

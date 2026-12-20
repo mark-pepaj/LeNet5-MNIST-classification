@@ -19,6 +19,7 @@ class LeNet5(nn.Module):
                 nn.AvgPool2d(kernel_size=2, stride=2),
                 nn.Flatten(),
                 nn.Linear(16 * 25, 120),
+                nn.Tanh(),
                 nn.Linear(120, 84),
                 nn.Tanh(),
                 nn.Linear(84, 10)
@@ -64,6 +65,7 @@ class LeNet5(nn.Module):
         
                 total_loss += loss.detach() * len(xb)
                 correct    += (out.argmax(dim=1) == yb).sum()
+
             train_acc = (correct / len(train_ds)).item()
             avg_loss  = (total_loss / len(train_ds)).item()
             history["train_acc"].append(train_acc)
@@ -105,6 +107,7 @@ class LeNet5(nn.Module):
 
     @torch.no_grad()
     def predict(self, X):
+        self.eval()
         device = next(self.parameters()).device
         return self(X.to(device)).argmax(dim=1).cpu()
 
