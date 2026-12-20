@@ -29,7 +29,7 @@ class LeNet5(nn.Module):
         return self.model(x)
     
 
-    def fit(self, train_ds, X_val=None, y_val=None, batch_size=32, num_epochs=100, lr=1e-3, log_interval=10, loss_threshold=1e-4, optimizer=None, device="cpu"):
+    def fit(self, train_ds, X_val=None, y_val=None, batch_size=32, num_epochs=100, lr=1e-3, log_interval=10, loss_threshold=1e-4, optimizer=None, device="cpu", save_path=None):
         self.to(device)
 
         print(f"Using device:   {device}")
@@ -105,7 +105,8 @@ class LeNet5(nn.Module):
             self.load_state_dict(best_state)
             print(f"Restored best weights: epoch {best_epoch}, val_accuracy = {best_val_acc:.4f}")
 
-        torch.save(self.state_dict(), "trained_weights.pt")
+        if save_path:
+            torch.save(self.state_dict(), save_path)
         return history
 
 
