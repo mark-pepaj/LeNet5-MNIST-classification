@@ -30,7 +30,7 @@ def main():
     train_ds     = TensorDataset(X_train, y_train)
     
     model = LeNet5()
-    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device, save_path="weights/trained_weights")
+    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device, save_path="weights/trained_weights.pt")
 
     cm = model.evaluate(X_test, y_test)
     plot_history(history    , save_path="assets/training_graph.png")
