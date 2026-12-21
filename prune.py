@@ -15,10 +15,10 @@ from plot import plot_history, plot_confusion_matrix
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    num_epochs = 50
-    lr = 1e-3
-    #lr = 1e-4
-    batch_size = 128
+    num_epochs = 5
+    #lr = 1e-3
+    lr = 1e-4
+    batch_size = 4
     log_interval = 1
     loss_threshold = 1e-4
 
@@ -35,22 +35,11 @@ def main():
 
 
     model = LeNet5()
-    model.load_state_dict(torch.load("best_weights.pt", map_location=device))
+    model.load_state_dict(torch.load("weights/trained_weights.pt", map_location=device))
     model.to(device)
     
     print(f"validation accuracy before pruning: {model.accuracy(X_val, y_val)}")
     print(f"test accuracy before pruning:        {model.accuracy(X_test, y_test)}")
-#    layer = model.model[7]
-#    prune.l1_unstructured(layer, name="weight", amount=0.99)
-#
-#    print(f"validation accuracy after pruning:  {model.accuracy(X_val, y_val)}")
-#    print(f"test accuracy after pruning:        {model.accuracy(X_test, y_test)}")
-#    print((layer.weight == 0).float().mean().item())
-#
-#    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device)
-#    print(f"validation accuracy after pruning and retraining:  {model.accuracy(X_val, y_val)}")
-#    print(f"test accuracy after pruning and retraining:        {model.accuracy(X_test, y_test)}")
-
 
     layers = [(m, "weight") for m in model.modules() if isinstance (m, (nn.Conv2d, nn.Linear))]
     prune.global_unstructured(layers, pruning_method=prune.L1Unstructured, amount=0.95)
@@ -70,7 +59,7 @@ def main():
 
     for m, name in layers:
         prune.remove(m, name)
-    torch.save(model.state_dict(), "095pruned_weights.pt")
+    torch.save(model.state_dict(), "weights/095pruned_weights.pt")
 
 
 if __name__ == "__main__":
