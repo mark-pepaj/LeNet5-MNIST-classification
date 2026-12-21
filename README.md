@@ -55,3 +55,5 @@ As the number of batches increases, the model scores a slightly lower accuracy a
   <img src="assets/training_log01.png" alt="training log 01" width="600">
 </p>
 
+As can be seen from the screenshots of the training log, the validation accuracy jumps in the first couple of iterations and then slowly climbs to around <insert accuracy number>.
+During training I keep track of the best validation accuracy and restore the model to the weights which produce those results after training ends.
