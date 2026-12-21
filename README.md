@@ -52,6 +52,6 @@ To speed up training, I trained the model with batch learning and mini batch siz
 As the number of batches increases, the model scores a slightly lower accuracy after training.
 
 <p align="center">
-  <img src="assets/training_log.png" alt="training log" width="600">
+  <img src="assets/training_log01.png" alt="training log 01" width="600">
 </p>
 
