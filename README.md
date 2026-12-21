@@ -1,7 +1,11 @@
 # MNIST Image Classification using LeNet-5
 
-An reproduction of Yann LeCunn's LeNet-5 in PyTorch, trained on MNIST.
-I explored this kind of problem in a previous project: [Handwritten Digit Classification Using MLP in PyTorch](https://github.com/mark-pepaj/digits-classification-mlp.git)
+## Overview
+A reproduction of Yann LeCunn's LeNet-5 in PyTorch, trained on MNIST.
+I explored this kind of problem in a previous project: [Handwritten Digit Classification Using MLP in PyTorch](https://github.com/mark-pepaj/digits-classification-mlp.git) where I used an MLP to classify handwritten digits of size (8x8) pixels.
+A model with a single hidden layer with 16 neurons is able to learn to classify the images with a high accuracy.
+In this project I implemented the LeNet-5 architecture in Python and use batch learning to train the model on the MNIST dataset.
+The model is trained using a CUDA enabled GPU.
 
 
 ## Quick Start
@@ -21,12 +25,33 @@ To see that for yourself, you can easily train the model by following these step
 - `python test.py`
 5. Some hyper-parameters you can change that have an affect on the outcome of training are the batch size, number of epochs, learning rate, loss threshold, and the data split for the training, validation, and testing sets.
 
-## Dataset and Data Prep
-Here the model is trained on MNIST.
-For my experiments, the data was split into training, validation, and testing sets
 
-Below is a look at some samples from the dataset.
+## Data and Preperation
+MNIST is a dataset of 70000 handwritten digits (0-9) of size 28x28 pixels.
+
 <p align="center">
   <img src="assets/handwritten_digits.png" alt="handwritten zero" width="600">
+</p>
+
+The data was split into a training with 50000 samples, validation set with 10000 samples, and testing set with 10000 samples.
+
+
+## The Model
+The LeNet5 architecture is a convolutional neural network (CNN) designed by Yann LeCunn.
+It takes images of size (28x28) and contains two convolutional layers: the first with six (5x5) kernels and the second with sixteen (5x5) kernels.
+Both convolutional layers are followed by the hyperbolic tangent activation function and then average pooling.
+Following that is the fully connected part of the network.
+This consists of two fully connected layers with 120 and 84 neurons respectively, where each layer is followed by a hyperbolic tangent activation function; the output layer contains 10 neurons for the ten digits (0-9).
+
+
+## Training
+For all experiments I trained for a maximum of 50 epochs, used a learning rate of 1e-3 with cosine annealing to slowly reduce the learning rate during training, and trained the model on an RTX 3060 12GB.
+
+To replicate Yann LeCunn's results with the model, I first trained the model without batch learning and achieved an accuracy of <insert accuracy here>
+To speed up training, I trained the model with batch learning and mini batch sizes 4, 8, 16, 32, 128.
+As the number of batches increases, the model scores a slightly lower accuracy after training.
+
+<p align="center">
+  <img src="assets/training_log.png" alt="training log" width="600">
 </p>
 

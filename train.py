@@ -27,13 +27,13 @@ def main():
 
     X_train, X_val, X_test = X[:50000], X[50000:60000], X[60000:]
     y_train, y_val, y_test = y[:50000], y[50000:60000], y[60000:]
-    train_ds     = TensorDataset(X_train, y_train)
+    train_ds = TensorDataset(X_train, y_train)
     
-    model = LeNet5()
+    model   = LeNet5()
     history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device, save_path="weights/trained_weights.pt")
 
     cm = model.evaluate(X_test, y_test)
-    plot_history(history    , save_path="assets/training_graph.png")
+    plot_history(history,     save_path="assets/training_graph.png")
     plot_confusion_matrix(cm, save_path="assets/confusion_matrix.png")
     
 
