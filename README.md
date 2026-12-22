@@ -45,15 +45,29 @@ This consists of two fully connected layers with 120 and 84 neurons respectively
 
 
 ## Training
-For all experiments I trained for a maximum of 50 epochs, used a learning rate of 1e-3 with cosine annealing to slowly reduce the learning rate during training, and trained the model on an RTX 3060 12GB.
+Results from experiments:
+- Trial 1 -- Epochs: 20 | Batches: 1   | Testing Accuracy: 99.22
+- Trial 2 -- Epochs: 20 | Batches: 8   | Testing Accuracy: 99.01
+- Trial 3 -- Epochs: 50 | Batches: 16  | Testing Accuracy: 98.95
+- Trial 4 -- Epochs: 50 | Batches: 32  | Testing Accuracy: 99.01
+- Trial 5 -- Epochs: 50 | Batches: 64  | Testing Accuracy: 98.94
+- Trial 6 -- Epochs: 50 | Batches: 128 | Testing Accuracy: 98.93
+- Trial 7 -- Epochs: 50 | Batches: 256 | Testing Accuracy: 98.70
+- Trial 8 -- Epochs: 50 | Batches: 512 | Testing Accuracy: 98.64
+
+For all experiments a learning rate of 1e-3 was used with cosine annealing to slowly reduce the learning rate during training.
+Training was done on an RTX 3060 12GB.
 
 To replicate Yann LeCunn's results with the model, I first trained the model without batch learning and achieved an accuracy of <insert accuracy here>
-To speed up training, I trained the model with batch learning and mini batch sizes 16, 32, 64, 128.
-As the number of batches increases, the model scores a slightly lower accuracy after training.
+To speed up training, I trained the model with batch learning and mini batch sizes 8, 16, 32, 64, 128, 256, and 512.
+As the number of batches passes 256, the model scores a slightly lower accuracy after training.
 
+Below is a screenshot taken from the training log where batch learning was not used:
 <p align="center">
   <img src="assets/training_log.png" alt="training log" height="500" width="700">
 </p>
 
 As can be seen from the screenshots of the training log, the validation accuracy jumps in the first couple of iterations and then slowly climbs to around <insert accuracy number>.
 During training I keep track of the best validation accuracy and restore the model to the weights which produce those results after training ends.
+
+
