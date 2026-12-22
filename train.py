@@ -13,9 +13,9 @@ from plot import plot_history, plot_confusion_matrix
 
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    num_epochs = 20
+    num_epochs = 50
     lr = 1e-3
-    batch_size = 1
+    batch_size = 512
     log_interval = 1
     loss_threshold = 1e-4
 
@@ -30,7 +30,8 @@ def main():
     train_ds = TensorDataset(X_train, y_train)
     
     model   = LeNet5()
-    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device, save_path="weights/trained_weights.pt")
+    save_path="weights/trained_weights.pt"
+    history = model.fit(train_ds=train_ds, X_val=X_val, y_val=y_val, batch_size=batch_size, num_epochs=num_epochs, lr=lr, log_interval=log_interval, loss_threshold=loss_threshold, device=device)
 
     cm = model.evaluate(X_test, y_test)
     plot_history(history,     save_path="assets/training_graph.png")
