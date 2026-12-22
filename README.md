@@ -68,10 +68,15 @@ Below is a screenshot taken from the training log where batch learning was not u
   <img src="assets/training_log.png" alt="training log" height="500" width="700">
 </p>
 
-The training log shows the training and validation accuracy and loss for each epoch.
-
+See a graph of the training/validation loss and accuracy during training.
+It can be seen from the graph that the accuracy increases quickly in the early iterations, then settles out and slowly climbs to a higher accuracy. 
 <p align="center">
   <img src="assets/training_graph.png" alt="training graph" height="500" width="700">
+</p>
+
+See here the confusion matrix of the model's predictions on the testing set.
+The model confuses very few classes for each other, which is to be expected since it achieved such a high testing accuracy. 
+<p align="center">
   <img src="assets/confusion_matrix.png" alt="confusion matrix" height="500" width="700">
 </p>
 
