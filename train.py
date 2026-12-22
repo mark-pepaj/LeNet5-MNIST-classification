@@ -13,9 +13,9 @@ from plot import plot_history, plot_confusion_matrix
 
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    num_epochs = 50
+    num_epochs = 20
     lr = 1e-3
-    batch_size = 4
+    batch_size = 1
     log_interval = 1
     loss_threshold = 1e-4
 

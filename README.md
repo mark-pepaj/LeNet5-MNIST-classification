@@ -48,7 +48,7 @@ This consists of two fully connected layers with 120 and 84 neurons respectively
 For all experiments I trained for a maximum of 50 epochs, used a learning rate of 1e-3 with cosine annealing to slowly reduce the learning rate during training, and trained the model on an RTX 3060 12GB.
 
 To replicate Yann LeCunn's results with the model, I first trained the model without batch learning and achieved an accuracy of <insert accuracy here>
-To speed up training, I trained the model with batch learning and mini batch sizes 4, 8, 16, 32, 128.
+To speed up training, I trained the model with batch learning and mini batch sizes 16, 32, 64, 128.
 As the number of batches increases, the model scores a slightly lower accuracy after training.
 
 <p align="center">
