@@ -52,7 +52,7 @@ To speed up training, I trained the model with batch learning and mini batch siz
 As the number of batches increases, the model scores a slightly lower accuracy after training.
 
 <p align="center">
-  <img src="assets/training_log01.png" alt="training log 01" width="600">
+  <img src="assets/training_log01.png" alt="training log 01" height="500" width="700">
 </p>
 
 As can be seen from the screenshots of the training log, the validation accuracy jumps in the first couple of iterations and then slowly climbs to around <insert accuracy number>.
