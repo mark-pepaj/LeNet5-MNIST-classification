@@ -44,7 +44,10 @@ Following that is the fully connected part of the network.
 This consists of two fully connected layers with 120 and 84 neurons respectively, where each layer is followed by a hyperbolic tangent activation function; the output layer contains 10 neurons for the ten digits (0-9).
 
 
-## Training
+## Training and Results
+For all experiments a learning rate of 1e-3 was used with cosine annealing to slowly reduce the learning rate during training.
+Training was done on an RTX 3060 12GB.
+
 Results from experiments:
 - Trial 1 -- Epochs: 20 | Batches: 1   | Testing Accuracy: 99.22
 - Trial 2 -- Epochs: 20 | Batches: 8   | Testing Accuracy: 99.01
@@ -55,19 +58,26 @@ Results from experiments:
 - Trial 7 -- Epochs: 50 | Batches: 256 | Testing Accuracy: 98.70
 - Trial 8 -- Epochs: 50 | Batches: 512 | Testing Accuracy: 98.64
 
-For all experiments a learning rate of 1e-3 was used with cosine annealing to slowly reduce the learning rate during training.
-Training was done on an RTX 3060 12GB.
+To replicate Yann LeCunn's results with the model, I first trained the model without batch learning and achieved an accuracy of 99.22%
 
-To replicate Yann LeCunn's results with the model, I first trained the model without batch learning and achieved an accuracy of <insert accuracy here>
-To speed up training, I trained the model with batch learning and mini batch sizes 8, 16, 32, 64, 128, 256, and 512.
-As the number of batches passes 256, the model scores a slightly lower accuracy after training.
+Then to speed up training I trained the model with batch learning using mini batch sizes 8, 16, 32, 64, 128, 256, and 512.
+As the number of batches increases to 128 the accuracy seems to float around 98.9%. However, when the number of batches becomes large, the accuracy begins to drop below 98.7%.
 
 Below is a screenshot taken from the training log where batch learning was not used:
 <p align="center">
   <img src="assets/training_log.png" alt="training log" height="500" width="700">
 </p>
 
-As can be seen from the screenshots of the training log, the validation accuracy jumps in the first couple of iterations and then slowly climbs to around <insert accuracy number>.
-During training I keep track of the best validation accuracy and restore the model to the weights which produce those results after training ends.
+The training log shows the training and validation accuracy and loss for each epoch.
+
+<p align="center">
+  <img src="assets/training_graph.png" alt="training graph" height="500" width="700">
+  <img src="assets/confusion_matrix.png" alt="confusion matrix" height="500" width="700">
+</p>
 
 
+## Conclusions
+CNNs are great tools for working with images as they reduce the number of parameters needed and can accurately learn to classify images.
+While the images here are only 28x28 pixels, the results still show that the model is able to efficiently train and accurately classify handwritten digits.
+Moreover, LeNet-5 is an early iteration of a CNN model, designed by Yann LeCun.
+Today, there are several CNN models that show great performance for classifying various image datasets.
